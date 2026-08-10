@@ -1,0 +1,36 @@
+{
+  "name": "launchpath",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A portfolio demonstration of deterministic employee-onboarding orchestration and assurance.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "next": "16.3.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "16.3.2",
+    "@types/node": "^24.10.1",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "^19.2.3",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.3.0",
+    "jsdom": "30.0.1",
+    "prettier": "3.9.6",
+    "typescript": "^5.9.3",
+    "vitest": "4.1.10"
+  }
+}
