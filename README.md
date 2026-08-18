@@ -1,18 +1,26 @@
 # LaunchPath
 
-**Accepted candidate → verifiably ready employee.**
+**Turns an accepted candidate into a verifiably ready employee, giving HR, IT, facilities, payroll, and hiring managers one place to see who owes what, what is blocked, and whether the readiness standard is actually met.**
 
-LaunchPath is a portfolio-quality onboarding orchestration and assurance layer. It makes cross-functional ownership, dependencies, evidence, approvals, exceptions, and readiness visible without pretending to replace HRIS, payroll, identity, training, or service-management systems.
+[**Live Demo →**](https://integratorjeffj.github.io/LaunchPath/) · [Five-minute demo](docs/demo-runbook.md) · [Architecture blueprint](docs/architecture/blueprint.md) · [Product brief](docs/product-brief.md)
 
-> Portfolio disclosure: every organization, person, task, evidence reference, and operational event is synthetic. The current integration mode is fixture/simulated. This is not production-ready HR software and makes no compliance, customer, or measured-outcome claims.
+`Next.js 16` `React 19` `TypeScript` `Vitest` `static export to GitHub Pages`
+
+Hiring creates a deadline; it does not guarantee readiness. HR, IT, facilities, managers, payroll, and training owners work across separate systems and informal checklists, so nobody holds the whole picture. LaunchPath is the shared control surface that makes ownership, dependencies, evidence, approvals, exceptions, and readiness visible, without pretending to replace HRIS, payroll, identity, training, or service-management systems.
+
+## See it in 60 seconds
+
+1. **Open the Admin view and select Avery Morgan.** Required readiness and activity progress are reported as two separate numbers on purpose: finishing optional work does not move the readiness bar.
+2. **Find "Prepare field laptop," then "Enroll MFA."** The laptop is blocked on a supply issue with a named resolver and review date. MFA is not blocked, it is simply not reachable yet: it waits on the Microsoft 365 account, which itself waits on the employee profile. Try to mark the case Complete. There is no control that does it.
+3. **Toggle to the Employee view.** The blocker detail and the audit timeline disappear. The same person now sees next steps, first-day schedule, and named contacts, and nothing else. The filtering happens server side, not by hiding elements in the browser.
 
 ![LaunchPath admin readiness dashboard](docs/images/admin-dashboard.png)
 
-## Why this exists
+![LaunchPath employee view showing next steps, schedule, and contacts](docs/images/employee-dashboard.png)
 
-Hiring creates a deadline; it does not guarantee readiness. HR, IT, facilities, managers, payroll, and training owners often work across separate systems and informal checklists. LaunchPath supplies the shared control surface: **who owes what, what is blocked, which evidence or approval is missing, and whether the defined readiness standard is satisfied.**
+> Portfolio disclosure: every organization, person, task, evidence reference, and operational event is synthetic. The current integration mode is fixture/simulated. This is not production-ready HR software and makes no compliance, customer, or measured-outcome claims.
 
-## Milestone 1
+## What ships today
 
 - Admin portfolio with blocked/overdue ownership and deterministic readiness
 - Employee need-to-know experience with next steps, schedule, and contacts
@@ -22,6 +30,19 @@ Hiring creates a deadline; it does not guarantee readiness. HR, IT, facilities, 
 - Append-oriented audit timeline
 - Seven synthetic cases across technician, office-administrator, and manager roles
 - Responsive and keyboard-accessible interaction with reduced-motion support
+
+## Deterministic assurance
+
+LaunchPath does not allow a user or AI feature to set a case to Complete. Rule `readiness-v1` requires every required task to be completed or validly waived, every mandatory approval to pass, no unresolved required work, and final manager and coordinator validation.
+
+Those are testable claims, so they are tested:
+
+- [`src/domain/readiness.test.ts`](src/domain/readiness.test.ts) covers the rule itself: optional work stays out of required readiness, overdue is derived without mutating task state, a dependent task cannot become ready early, final manager and coordinator validation is required, and the template dependency graph rejects cycles.
+- [`src/domain/selectors.test.ts`](src/domain/selectors.test.ts) covers the persona boundary: admins receive the full operational portfolio, employees receive only employee-visible tasks and no audit log, and notifications are derived deterministically per persona.
+
+Run them with `npm test`.
+
+AI is deliberately deferred. A future manager brief may summarize permission-filtered facts, but AI may never grant access, approve, waive, cancel, reopen, or decide readiness.
 
 ## Architecture
 
@@ -37,12 +58,6 @@ flowchart LR
 ```
 
 The modular monolith keeps the portfolio understandable while preserving seams for real identity, PostgreSQL, durable jobs, and optional delegated Microsoft Graph calendar access. Read the [architecture blueprint](docs/architecture/blueprint.md) and [decision records](docs/architecture/decisions/).
-
-## Deterministic assurance
-
-LaunchPath does not allow a user or AI feature to set a case to Complete. Rule `readiness-v1` requires every required task to be completed or validly waived, every mandatory approval to pass, no unresolved required work, and final manager and coordinator validation.
-
-AI is deliberately deferred. A future manager brief may summarize permission-filtered facts, but AI may never grant access, approve, waive, cancel, reopen, or decide readiness.
 
 ## Run locally
 
@@ -82,3 +97,7 @@ The owner authorized this narrowed portfolio MVP while the recommended practitio
 ## License
 
 [MIT](LICENSE)
+
+---
+
+[View my GitHub profile](https://github.com/integratorjeffj) · [LinkedIn](https://www.linkedin.com/in/integratorjeffj/)
